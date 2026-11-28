@@ -1,6 +1,6 @@
 <b>G9 Control Remapper</b> es el remapeo del mando Legion G9 en la tablet Lenovo Legion Y700.
 
-Es un fork independiente de <b>G9Control</b> (sudo-diego, GPL-3.0), que es el que hace toda la configuración del control: luces, sticks, vibración, perfiles, panel de juego y cambio de modo por app. Sobre esa base, este fork agrega lo que faltaba: que el mando haga lo que tú quieras.
+Es un fork independiente de <b>Consolize</b> (andradereyes, GPL-3.0), que es el que hace toda la configuración del control: luces, sticks, vibración, perfiles, panel de juego y cambio de modo por app. Sobre esa base, este fork agrega lo que faltaba: que el mando haga lo que tú quieras.
 
 <b>1. Remapeo de botones (página Gestos)</b>
 - Tres gestos por botón: tocar, mantener y doble toque, cada uno con su acción.

@@ -11,12 +11,13 @@ control.
 
 ## Antes de mandarlo
 
-- [ ] **El autor original respondió** al issue
-      [sudo-diego/G9Control#1](https://github.com/sudo-diego/G9Control/issues/1). La política de
-      inclusión exige que «the author of the app has been notified (and does not oppose the
-      inclusion)». Sin eso, los revisores lo devuelven.
-- [ ] El tag de la versión a construir existe y apunta a un commit ya publicado
-      (`v1.4.17` → `70f2419f0009a9d2ef1b2cce3b3a4caf015d09dd`). Al publicar una versión nueva hay que
+- [x] **El autor original respondió** al issue
+      [andradereyes/Consolize#1](https://github.com/andradereyes/Consolize/issues/1) y aceptó la
+      inclusión (el repo pasó a Consolize y el usuario a andradereyes; respuesta confirmada el
+      27-11-2026). La política de inclusión exige que «the author of the app has been notified (and
+      does not oppose the inclusion)». Sin eso, los revisores lo devuelven.
+- [x] El tag de la versión a construir existe y apunta a un commit ya publicado
+      (`v1.4.21` → `9aa6891f39c09ae57af1d4e6c4cb9af7ffaa47cc`). Al publicar una versión nueva hay que
       **agregar un bloque `Builds`** con su `versionName`, `versionCode` y `commit` (hash completo).
 
 ## Cómo se manda (cuenta de GitLab: `rarstorm` — https://gitlab.com/rarstorm)

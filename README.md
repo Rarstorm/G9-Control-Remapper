@@ -1,12 +1,12 @@
 # G9 Control Remapper
 
 **Button remapping for the Legion G9 controller on the Lenovo Legion Y700 tablet.** An independent
-fork of [G9Control](https://github.com/sudo-diego/G9Control).
+fork of [Consolize](https://github.com/andradereyes/Consolize).
 
 [Español](README.es.md)
 
 > **This is a fork.** All of the groundwork —lights, sticks, vibration, profiles, game panel, per-app
-> controller mode— comes from [sudo-diego's original project](https://github.com/sudo-diego/G9Control)
+> controller mode— comes from [andradereyes's original project](https://github.com/andradereyes/Consolize)
 > (GPL-3.0). What **this** repo adds is the remapping: see "What this fork adds" below.
 >
 > **Not affiliated with Lenovo.** "Legion" and "Lenovo" are trademarks of Lenovo, and "GameSir" of
@@ -173,7 +173,7 @@ These are the same permissions the original asks for: the accessibility service 
 which app is in the foreground and the controller's buttons (and it now also feeds the gesture engine
 and the mouse), and Shizuku is what lets it inject keyboard keys and do what the ROM only allows
 system apps to do. The full explanation is in the
-[original project's README](https://github.com/sudo-diego/G9Control), and the app walks you through it
+[original project's README](https://github.com/andradereyes/Consolize), and the app walks you through it
 in its assistant and in Settings → Permissions. The one Android friction worth knowing up front: if you
 installed the APK by hand, **Settings → Apps → G9 Control Remapper → ⋮ → Allow restricted settings** comes
 first, or the accessibility toggle won't turn on.
@@ -207,8 +207,8 @@ More: [`3.png`](fastlane/metadata/android/en-US/images/tenInchScreenshots/3.png)
 
 ## Licence and credits
 
-- **Base:** [G9Control](https://github.com/sudo-diego/G9Control) by
-  [sudo-diego](https://github.com/sudo-diego) — the project that reconstructed the controller's
+- **Base:** [Consolize](https://github.com/andradereyes/Consolize) by
+  [andradereyes](https://github.com/andradereyes) — the project that reconstructed the controller's
   protocol and that almost everything here depends on.
 - **This fork:** [Rarstorm/G9-Control-Remapper](https://github.com/Rarstorm/G9-Control-Remapper),
   maintained by Roberto ([@Rarstorm](https://github.com/Rarstorm)).

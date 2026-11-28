@@ -1,6 +1,6 @@
 <b>G9 Control Remapper</b> brings button remapping to the Legion G9 controller on the Lenovo Legion Y700 tablet.
 
-It is an independent fork of <b>G9Control</b> (sudo-diego, GPL-3.0), which is what configures the controller: lights, sticks, vibration, profiles, game panel and per-app mode switching. On top of that base, this fork adds what was missing: making the controller do whatever you want.
+It is an independent fork of <b>Consolize</b> (andradereyes, GPL-3.0), which is what configures the controller: lights, sticks, vibration, profiles, game panel and per-app mode switching. On top of that base, this fork adds what was missing: making the controller do whatever you want.
 
 <b>1. Button remapping (Gestures page)</b>
 - Three gestures per button: tap, hold and double tap, each with its own action.

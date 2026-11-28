@@ -850,5 +850,21 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
     firma **`a9dea641…`** (la del proyecto) → **Obtainium** ya puede actualizar y se instala encima.
   - sha256 del APK publicado: `5e0e69b02afe13a0a890f8e3b455be2731c6fb48aed92eb760e6bca70eb5fdd4`.
 - **Instalado en la tableta desde la Release** (`adb install -r` → **Success**): `versionCode=49
-  versionName=1.4.21`, `firstInstallTime` intacto (datos conservados), servicio de accesibilidad **activo**
+  versionName=1.4.21`, `firstInstallTime` intacto (datos conservados), servicio de accesibilidad **activo**`
   y `WRITE_SECURE_SETTINGS granted=true`.
+
+---
+
+## F-Droid — 27-11-2026: el autor respondió y acepta
+
+- El autor respondió al issue de notificación y **acepta** proponer el fork en F-Droid.
+- **Aviso del autor:** su app ahora se llama **Consolize** y el repo pasó a **andradereyes/Consolize**
+  (el usuario `sudo-diego` ya no existe: 404; las URLs antiguas `sudo-diego/G9Control` y
+  `sudo-diego/Consolize` redirigen con 301 a `andradereyes/Consolize`). Se actualizaron todos los
+  créditos: README es/en, metadatos de tienda (es-ES/en-US) y el yml de F-Droid.
+- El yml de F-Droid ya trae la versión vigente: `1.4.21` (versionCode 49) en el commit
+  `9aa6891f39c09ae57af1d4e6c4cb9af7ffaa47cc` (tag `v1.4.21`), con `CurrentVersion`/`CurrentVersionCode`
+  actualizados.
+- **Pendiente:** MR en fdroiddata (rama `io.github.rarstorm.g9controlremapper` en un fork de
+  `gitlab.com/fdroid/fdroiddata`; título `New app: G9 Control Remapper`; en la descripción el enlace al
+  issue de permiso del autor).

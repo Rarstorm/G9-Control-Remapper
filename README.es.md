@@ -1,12 +1,12 @@
 # G9 Control Remapper
 
 **Remapeo del mando Legion G9 en la tablet Lenovo Legion Y700.** Fork independiente de
-[G9Control](https://github.com/sudo-diego/G9Control).
+[Consolize](https://github.com/andradereyes/Consolize).
 
 [English](README.md)
 
 > **Es un fork.** Todo el trabajo de base —luces, sticks, vibración, perfiles, panel de juego, modo del
-> control por app— viene del [proyecto original de sudo-diego](https://github.com/sudo-diego/G9Control)
+> control por app— viene del [proyecto original de andradereyes](https://github.com/andradereyes/Consolize)
 > (GPL-3.0). Lo que agrega **este** repo es el remapeo: está en «Lo que agrega este fork», más abajo.
 >
 > **No está afiliada a Lenovo.** «Legion» y «Lenovo» son marcas de Lenovo, y «GameSir» de GameSir. Es
@@ -166,7 +166,7 @@ Son los mismos permisos que pide el original: el servicio de accesibilidad es lo
 está al frente y los botones del control (y ahora también alimenta el motor de gestos y el ratón), y
 Shizuku es lo que deja inyectar teclas de teclado y hacer lo que la ROM solo permite a apps del
 sistema. El detalle completo está en el README del
-[proyecto original](https://github.com/sudo-diego/G9Control), y la app lo explica paso a paso en su
+[proyecto original](https://github.com/andradereyes/Consolize), y la app lo explica paso a paso en su
 asistente y en Ajustes → Permisos.
 
 ## Compilar
@@ -190,8 +190,8 @@ asistente y en Ajustes → Permisos.
 
 ## Licencia y créditos
 
-- **Base:** [G9Control](https://github.com/sudo-diego/G9Control) de
-  [sudo-diego](https://github.com/sudo-diego) — el proyecto que reconstruyó el protocolo del control y
+- **Base:** [Consolize](https://github.com/andradereyes/Consolize) de
+  [andradereyes](https://github.com/andradereyes) — el proyecto que reconstruyó el protocolo del control y
   del que sale casi todo lo que hace funcionar a esta app.
 - **Este fork:** [Rarstorm/G9-Control-Remapper](https://github.com/Rarstorm/G9-Control-Remapper),
   mantenido por Roberto ([@Rarstorm](https://github.com/Rarstorm)).

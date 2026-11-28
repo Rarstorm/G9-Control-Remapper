@@ -1,6 +1,6 @@
 # PLAN — G9 Remapper (g9-remap-v2)
 
-> Proyecto: extender G9Control (GPL-3, fork de sudo-diego) para remapeo total del Legion G9 2026.
+> Proyecto: extender Consolize (GPL-3, fork de andradereyes) para remapeo total del Legion G9 2026.
 > Estado vivo en PROGRESS.md. Detalle completo: vault `10-g9-remap-plan.md`.
 
 ## Objetivo
