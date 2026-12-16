@@ -1,7 +1,7 @@
 # PROGRESS — G9 Remapper
 
 ## 2026-10-10
-- F1 ✅ Fork `Rarstorm/G9Control` creado (HTTP 202 verificado) y clonado en `C:\Users\Roberto\Proyectos\G9Control`.
+- F1 ✅ Fork `Rarstorm/G9Control` creado (HTTP 202 verificado) y clonado en `C:\Users\Roberto\Proyectos\G9 Control Remapper\G9Control`.
 - ✅ Rama `g9-remap-v2` creada (base: main = upstream v1.0.0 + commits posteriores).
 - ✅ Validación GCM en hardware (mando Legion G9 2026 + Y700 Gen 5): comandos 1F/53/08 responden.
 - ✅ Vault: `10-g9-remap-plan.md` (plan + estado) y `00-estado-default.md` actualizados.
@@ -871,7 +871,7 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 
 ## 16-12-2026 — mudanza del proyecto y commiteo de los cambios del 29-11
 
-- El repo y el clon de referencia se mudaron a `C:\Users\Roberto\Proyectos\`. La firma y los respaldos siguen en `OneDrive\Documentos\G9Control-firma\`.
+- El repo y el clon de referencia se mudaron a `C:\Users\Roberto\Proyectos\G9 Control Remapper\`. La firma y los respaldos siguen en `OneDrive\Documentos\G9Control-firma\`.
 - Commiteado el trabajo del 29-11 (`742560d`): barra de modo de seguridad con «Reconectar», log de depuración persistente, punto del modo Android en amarillo y texto aclaratorio de ajustes restringidos. `43a8e75` corrige la ruta de este archivo.
 - **Pendiente: el watchdog que activa el modo de seguridad.** `G9Usb.kt` declara `lastConnectTime` y `loopCount` pero nadie los usa; `isSafetyMode` nunca pasa a `true` y la barra roja nunca aparece.
 - Menor: en `Setup.kt` solo se actualizó el texto en español; el inglés sigue con la versión vieja. El log de depuración escribe siempre y sin límite.
