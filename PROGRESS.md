@@ -876,3 +876,4 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 - **Pendiente: el watchdog que activa el modo de seguridad.** `G9Usb.kt` declara `lastConnectTime` y `loopCount` pero nadie los usa; `isSafetyMode` nunca pasa a `true` y la barra roja nunca aparece.
 - Menor: en `Setup.kt` solo se actualizó el texto en español; el inglés sigue con la versión vieja. El log de depuración escribe siempre y sin límite.
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL (16-12-2026).
+- **Nuevo pendiente (pedido de Roberto):** sincronizar las luces LED del control con la batería del dispositivo.

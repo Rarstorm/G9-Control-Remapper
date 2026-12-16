@@ -125,18 +125,19 @@ Controller configuration, using the official app as reference and with no accoun
 
 ## Status
 
-- Version in development: **`1.4.17-diag`** (`versionCode` 44). The `-diag` suffix marks the
-  diagnostic builds of the testing rounds on the tablet.
+- Published version: **`1.4.21`** (`versionCode` 49). Earlier rounds used the `-diag` suffix and are
+  logged in [`PROGRESS.md`](PROGRESS.md).
 - Tested on: **Lenovo Legion Y700** (the original targets Gen 3; here it was tested on Gen 5) with the
   **2026 Legion G9 controller**.
 - Android 15 / 16, `minSdk` 29. It needs the **accessibility service** to see the buttons and
   **Shizuku** for what Android won't let a normal app do (keyboard keys, app drawer, performance,
   bypass charging).
-- **Published:** [release v1.4.17](../../releases/latest), with the signed APK ready to install. For
+- **Published:** [release v1.4.21](../../releases/latest), with the signed APK ready to install. For
   automatic updates, add `https://github.com/Rarstorm/G9-Control-Remapper` in
   [Obtainium](https://github.com/ImranR98/Obtainium) (it follows GitHub releases). You can also build
   it yourself (see "Build from source").
 - Every testing round, with its measurements, is in [`PROGRESS.md`](PROGRESS.md) (in Spanish).
+- Pending: sync the LED lights of the controller with the device battery; finish the safety-mode watchdog.
 
 ## Install
 
@@ -150,7 +151,7 @@ Controller configuration, using the official app as reference and with no accoun
      settings**, and only then enable the service. If you skip it, the switch looks broken: Android
      refuses to turn it on. (Installs over `adb` or from a store never hit this — it only affects an
      APK you opened yourself from a file manager or the browser.)
-4. Dock the tablet in the G9 in **Android mode** (dark blue indicator). If it's in X-Input (green) or
+4. Dock the tablet in the G9 in **Android mode** (yellow indicator). If it's in X-Input (green) or
    DS5 (white), hold **View + Menu** for about 2 seconds. When Android asks for USB access, check
    **Always** and accept.
 

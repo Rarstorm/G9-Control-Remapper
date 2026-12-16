@@ -123,18 +123,19 @@ Configuración del control, con la app oficial como referencia y sin cuenta:
 
 ## Estado
 
-- Versión en desarrollo: **`1.4.17-diag`** (`versionCode` 44). El sufijo `-diag` marca los builds de
-  diagnóstico de las rondas de prueba en la tablet.
+- Versión publicada: **`1.4.21`** (`versionCode` 49). Las rondas anteriores llevaban el sufijo `-diag`
+  y quedan registradas en [`PROGRESS.md`](PROGRESS.md).
 - Probado en: **Lenovo Legion Y700** (el original apunta a la Gen 3; acá se probó en la Gen 5) con el
   **mando Legion G9** de 2026.
 - Android 15 / 16, `minSdk` 29. Necesita el **servicio de accesibilidad** para ver los botones y
   **Shizuku** para lo que Android no deja hacer desde una app normal (teclas de teclado, cajón,
   rendimiento, bypass charging).
-- **Publicado:** [Release v1.4.17](../../releases/latest), con el APK firmado y listo para instalar.
+- **Publicado:** [Release v1.4.21](../../releases/latest), con el APK firmado y listo para instalar.
   Para actualizaciones automáticas, agrega `https://github.com/Rarstorm/G9-Control-Remapper` en
   [Obtainium](https://github.com/ImranR98/Obtainium) (sigue las Releases de GitHub). También puedes
   compilarlo tú (ver «Compilar»).
 - El detalle de cada ronda de prueba, con las mediciones, está en [`PROGRESS.md`](PROGRESS.md).
+- Pendientes: sincronizar las luces LED del control con la batería del dispositivo; terminar el watchdog del modo de seguridad.
 
 ## Instalar
 
@@ -143,7 +144,7 @@ Configuración del control, con la app oficial como referencia y sin cuenta:
    instalar apps desde ese origen).
 3. Abre la app: el asistente te pide el **servicio de accesibilidad** y, si quieres las funciones que
    lo necesitan, **Shizuku**.
-4. Pon la tablet en el G9 en **modo Android** (indicador azul oscuro). Si está en X-Input (verde) o
+4. Pon la tablet en el G9 en **modo Android** (indicador amarillo). Si está en X-Input (verde) o
    DS5 (blanco), mantén **Vista + Menú** unos 2 segundos. Cuando Android pida acceso USB, marca
    **Usar siempre** y acepta.
 

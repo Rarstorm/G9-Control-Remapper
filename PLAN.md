@@ -28,7 +28,7 @@ Cualquier botón del mando reasignable, por app, con gestos (tap/largo/doble), d
 - F7 teclado/mouse/scroll vía Shizuku
 
 ## Retomar tras corte
-`git log` + PROGRESS.md + PLAN.md + vault `10-g9-remap-plan.md`. Cada hito = commit + push.
+`git log` + PROGRESS.md + PLAN.md + HANDOFF.md + vault `10-g9-remap-plan.md`. Cada hito = commit + push.
 
 ## Diseño anclado al código (verificado 10-10-2026)
 - **Gancho de remapeo:** `AutoModeService.onKeyEvent` → `handleKey()` (AutoMode.kt:674-727) YA consume teclas del mando (Legion, panel, guía, bloqueo de Vista/Menú). El motor de remapeo entra ahí: consumir botón → detectar gesto (tap/largo/doble) → ejecutar destino. Per-app: `onAccessibilityEvent` (línea 575) ya entrega la app al frente (`lastPackage`).
@@ -43,6 +43,13 @@ Cualquier botón del mando reasignable, por app, con gestos (tap/largo/doble), d
 - **El build del APK se ejecuta SOLO con el modelo pagado DeepSeek V4.1** (deepseek-flash vía orcarouter). Si el modelo activo es free, NO ejecutar build: dejarlo listo y esperar orden.
 - Workflow `android.yml` = SOLO `workflow_dispatch` (nunca automático). Disparar únicamente con orden explícita de Roberto.
 - Sin `keystore.properties` → APK firmada con debug key. Si la firma difiere de la v1.0.0 instalada, habrá que desinstalar primero (avisar antes).
+
+## Pendientes
+1. **Sincronizar las luces LED del control con la batería del dispositivo** (pedido de Roberto, 16-12-2026).
+2. Watchdog del modo de seguridad: `lastConnectTime` y `loopCount` en `G9Usb.kt` sin usar; `isSafetyMode` nunca se activa.
+3. `Setup.kt`: falta actualizar el texto de la bienvenida en inglés.
+4. Limitar el log de depuración (`g9_debug.log`), que hoy escribe siempre.
+5. MR a fdroiddata !59575, esperando al equipo de F-Droid.
 
 ## Notas
 - NO construir APK sin orden explícita (instrucción de Roberto).
