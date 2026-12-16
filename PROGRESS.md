@@ -868,3 +868,11 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 - **Pendiente:** MR en fdroiddata (rama `io.github.rarstorm.g9controlremapper` en un fork de
   `gitlab.com/fdroid/fdroiddata`; título `New app: G9 Control Remapper`; en la descripción el enlace al
   issue de permiso del autor).
+
+## 16-12-2026 — mudanza del proyecto y commiteo de los cambios del 29-11
+
+- El repo y el clon de referencia se mudaron a `C:\Users\Roberto\Proyectos\`. La firma y los respaldos siguen en `OneDrive\Documentos\G9Control-firma\`.
+- Commiteado el trabajo del 29-11 (`742560d`): barra de modo de seguridad con «Reconectar», log de depuración persistente, punto del modo Android en amarillo y texto aclaratorio de ajustes restringidos. `43a8e75` corrige la ruta de este archivo.
+- **Pendiente: el watchdog que activa el modo de seguridad.** `G9Usb.kt` declara `lastConnectTime` y `loopCount` pero nadie los usa; `isSafetyMode` nunca pasa a `true` y la barra roja nunca aparece.
+- Menor: en `Setup.kt` solo se actualizó el texto en español; el inglés sigue con la versión vieja. El log de depuración escribe siempre y sin límite.
+- Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL (16-12-2026).
