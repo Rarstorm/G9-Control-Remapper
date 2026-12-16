@@ -1,7 +1,7 @@
 # PROGRESS — G9 Remapper
 
 ## 2026-10-10
-- F1 ✅ Fork `Rarstorm/G9Control` creado (HTTP 202 verificado) y clonado en `C:\Users\Roberto\G9Control`.
+- F1 ✅ Fork `Rarstorm/G9Control` creado (HTTP 202 verificado) y clonado en `C:\Users\Roberto\Proyectos\G9Control`.
 - ✅ Rama `g9-remap-v2` creada (base: main = upstream v1.0.0 + commits posteriores).
 - ✅ Validación GCM en hardware (mando Legion G9 2026 + Y700 Gen 5): comandos 1F/53/08 responden.
 - ✅ Vault: `10-g9-remap-plan.md` (plan + estado) y `00-estado-default.md` actualizados.
