@@ -91,7 +91,7 @@ fun SetupDialog(s: AppState, a: MainActivity, onClose: () -> Unit) {
                     ) {
                         // El candado de «ajustes restringidos» se avisa siempre: quien instala el APK a mano
                         // (fuera de una tienda) lo va a necesitar para poder activar la accesibilidad.
-                        Hint(tr("Si al activarlo Android dice «Ajuste restringido», primero abre «Ajustes de la app» → ⋮ → «Permitir ajustes restringidos», y después actívalo aquí.",
+                        Hint(tr("Si el interruptor de accesibilidad aparece desactivado (gris), toca primero «Ajustes de la app», toca los 3 puntos (⋮) arriba a la derecha y selecciona «Permitir ajustes restringidos». Después vuelve aquí y toca «Abrir accesibilidad».",
                             "If Android says “Restricted setting” when you turn it on, first open “App settings” → ⋮ → “Allow restricted settings”, then turn it on here."))
                         if (!s.autoServiceOn) {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

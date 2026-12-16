@@ -188,6 +188,7 @@ class MainActivity : ComponentActivity() {
         // La app puede recrearse (por ejemplo al importar un respaldo) con el puerto USB todavía abierto: en
         // ese caso autoConnect no lee nada y la app quedaría sin la configuración del control (no se podría
         // aplicar un perfil ni guardar ningún cambio, sin ningún aviso). Se lee aquí.
+        state.isSafetyMode = G9Usb.isSafetyMode
         if (G9Usb.isOpen() && !state.configKnown) readAll() else autoConnect(ask = true)
         // Los traseros se comprueban cada vez que se vuelve a la app: si el mando perdió la marca de alguno,
         // se le vuelve a poner sola. Sin esto había que «remapear» para que volvieran a funcionar.
@@ -1181,6 +1182,8 @@ class AppState {
     var pendingAt by mutableStateOf(0L)
     var pendingWaitMs by mutableStateOf(0L)
     var pendingQuietMs by mutableStateOf(0L)
+    /** Modo seguridad tras bucle de hardware detectado. */
+    var isSafetyMode by mutableStateOf(false)
     /** Hay algo esperando a guardarse (luces, zonas muertas o vibración). */
     val savePending: Boolean get() = lightsDirty || sticksDirty || vibrationDirty
     /** Si lo último guardado fue en el control (escritura USB) o en la app (ajustes propios, gestos…). */

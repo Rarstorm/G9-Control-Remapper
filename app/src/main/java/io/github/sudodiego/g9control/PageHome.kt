@@ -68,7 +68,7 @@ private fun ModePanel(s: AppState, a: MainActivity) = Panel(tr("Modo del control
     fun desc(m: PadMode) = if (guiding && m == target) tr("Mantén Vista + Menú", "Hold View + Menu") else ""
     // Mismo alto para los tres; el punto de color es el del indicador del control en ese modo (manual).
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        for ((m, led) in listOf(PadMode.ANDROID to Color(0xFF1E3A8A), PadMode.XINPUT to Color(0xFF22C55E), PadMode.DS5 to Color.White)) {
+        for ((m, led) in listOf(PadMode.ANDROID to Color(0xFFFFEE00), PadMode.XINPUT to Color(0xFF22C55E), PadMode.DS5 to Color.White)) {
             ModeTile(m.label, desc(m), led, current == m, Modifier.weight(1f).fillMaxHeight(), onClick = tap(m))
         }
     }

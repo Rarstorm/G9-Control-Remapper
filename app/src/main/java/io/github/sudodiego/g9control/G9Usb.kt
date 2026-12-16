@@ -33,6 +33,11 @@ object G9Usb {
     private var epOut: UsbEndpoint? = null
     private var openedDevice: UsbDevice? = null
 
+    // Seguridad: Detección de bucle de conexión
+    @Volatile var isSafetyMode: Boolean = false
+    private var lastConnectTime = 0L
+    private var loopCount = 0
+
     /** Registro de lo enviado/recibido, para mostrar en la app. */
     val log = ArrayDeque<String>()
     private fun addLog(s: String) {
@@ -40,6 +45,14 @@ object G9Usb {
         synchronized(log) {
             log.addLast(s)
             while (log.size > 200) log.removeFirst()
+        }
+        // Guardado persistente de logs
+        val time = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US).format(java.util.Date())
+        val logLine = "$time: $s\n"
+        val logFile = java.io.File("/sdcard/Android/data/io.github.rarstorm.g9controlremapper/files/g9_debug.log")
+        runCatching {
+            logFile.parentFile?.mkdirs()
+            logFile.appendText(logLine)
         }
     }
 
@@ -69,6 +82,7 @@ object G9Usb {
     }
 
     fun findDevice(ctx: Context): UsbDevice? {
+        if (isSafetyMode) return null
         val um = ctx.getSystemService(Context.USB_SERVICE) as UsbManager
         return um.deviceList.values.firstOrNull { isG9(it) && !isOtherMode(it) && !(it.productName ?: "").contains("DFU", true) }
     }

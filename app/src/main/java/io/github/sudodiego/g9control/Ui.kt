@@ -122,6 +122,7 @@ fun App(s: AppState, a: MainActivity) {
             LocalRippleConfiguration provides focusRipple
         ) {
             Column(Modifier.fillMaxSize()) {
+                SafetyBar(s, a)
                 TabBar(s, a)
                 // La franja de Vista + Menú es del G9: en la sección Tablet no hace falta.
                 if (s.section == Section.G9) ModeStrip(s)
@@ -807,6 +808,22 @@ fun ModeStrip(s: AppState) {
                 Spacer(Modifier.width(14.dp))
                 TextButton(onClick = { s.modeTarget = PadMode.ANDROID }) { Text(tr("Cancelar", "Cancel")) }
             }
+        }
+    }
+}
+
+@Composable
+fun SafetyBar(s: AppState, a: MainActivity) {
+    if (!s.isSafetyMode) return
+    val c = MaterialTheme.colorScheme
+    Surface(color = c.error) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Modo de seguridad activado: bucle detectado.", Modifier.weight(1f), color = c.onError)
+            Button(onClick = { 
+                G9Usb.isSafetyMode = false
+                s.isSafetyMode = false
+                a.readAll()
+            }) { Text("Reconectar") }
         }
     }
 }
