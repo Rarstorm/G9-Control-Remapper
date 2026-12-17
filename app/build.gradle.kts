@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.rarstorm.g9controlremapper"
         minSdk = 29
         targetSdk = 35
-        versionCode = 50
-        versionName = "1.4.22"
+        versionCode = 51
+        versionName = "1.4.23"
     }
 
     // Firma de las versiones publicadas: keystore.properties (no va a git) apunta a la clave.

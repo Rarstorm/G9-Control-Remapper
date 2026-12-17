@@ -80,10 +80,8 @@ fun LightsPage(s: AppState, a: MainActivity) {
         },
         side = {
             if (!s.lightsKnown && !s.lightsTouched) NotReadHint(a)
-            if (s.batterySync) Panel(tr("Edición en pausa", "Editing paused")) {
-                Hint(tr("Las luces siguen el nivel de batería. Apaga «Sincronizar con la batería» para editarlas a mano.",
-                    "The lights follow the battery level. Turn off \"Sync with battery\" to edit them manually."))
-            } else if (s.lightTarget == LightTarget.HOME) HomeEditor(s) else RingEditor(s)
+            if (s.batterySync) BatteryBrightnessEditor(s)
+            else if (s.lightTarget == LightTarget.HOME) HomeEditor(s) else RingEditor(s)
         }
     )
 }
@@ -132,6 +130,33 @@ private fun BatterySyncPanel(s: AppState, a: MainActivity) {
             Hint(tr("El botón Home solo admite luz fija: cambia cuando el color de las tiras cambia de verdad, no en cada vuelta (cuida su memoria). Las tiras conservan su efecto: fijo o respiración.",
                 "The Home button only supports a static light: it changes when the strips' color really changes, not every cycle (protects its memory). The strips keep their effect: static or breathing."))
         }
+    }
+}
+
+/**
+ * Con la sincronización encendida, el color y el efecto los pone la batería, pero el brillo sigue
+ * ajustable de 0 a 100 % (igual que en los demás modos), tanto en las tiras como en el botón Home.
+ */
+@Composable
+private fun BatteryBrightnessEditor(s: AppState) {
+    val l = when (s.lightTarget) {
+        LightTarget.HOME -> s.home
+        LightTarget.RIGHT -> s.right
+        else -> s.left
+    }
+    fun edit(f: (Light) -> Light) {
+        s.lightsTouched = true
+        when (s.lightTarget) {
+            LightTarget.LEFT -> s.left = f(s.left).copy(id = 1)
+            LightTarget.RIGHT -> s.right = f(s.right).copy(id = 2)
+            LightTarget.BOTH -> { val n = f(s.left); s.left = n.copy(id = 1); s.right = n.copy(id = 2) }
+            LightTarget.HOME -> s.home = f(s.home).copy(id = 0)
+        }
+    }
+    Panel {
+        SliderRow(tr("Brillo", "Brightness"), l.brightness, 0..255, "${(l.brightness * 100 / 255)}% · ${l.brightness}") { v -> edit { it.copy(brightness = v) } }
+        Hint(tr("El color y el efecto los sigue la batería; aquí solo se ajusta el brillo.",
+            "Battery controls the color and effect; only brightness is adjusted here."))
     }
 }
 
