@@ -135,7 +135,7 @@ Configuración del control, con la app oficial como referencia y sin cuenta:
   [Obtainium](https://github.com/ImranR98/Obtainium) (sigue las Releases de GitHub). También puedes
   compilarlo tú (ver «Compilar»).
 - El detalle de cada ronda de prueba, con las mediciones, está en [`PROGRESS.md`](PROGRESS.md).
-- Pendientes: sincronizar las luces LED del control con la batería del dispositivo; terminar el watchdog del modo de seguridad.
+- Pendientes: terminar el watchdog del modo de seguridad.
 
 ## Instalar
 

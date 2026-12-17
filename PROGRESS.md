@@ -877,3 +877,12 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 - Menor: en `Setup.kt` solo se actualizó el texto en español; el inglés sigue con la versión vieja. El log de depuración escribe siempre y sin límite.
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL (16-12-2026).
 - **Nuevo pendiente (pedido de Roberto):** sincronizar las luces LED del control con la batería del dispositivo.
+
+## 16-12-2026 — luces LED del control sincronizadas con la batería (1.4.22)
+
+- Pedido de Roberto: las tiras LED y el botón Home siguen el nivel de batería con un gradiente de 5 colores, de verde brillante (llena) a púrpura (vacía).
+- Nuevo `BatteryLedSync.kt`: 5 paradas de color (tono 125°→285°) con interpolación lineal; el nivel se lee con `ACTION_BATTERY_CHANGED` (broadcast pegajoso, sin registro).
+- `MainActivity.syncBatteryLights()` cada 5 s: solo escribe cuando el color que guarda el control cambia de verdad (tono/saturación/luminosidad en bytes), para cuidar su memoria. Las tiras conservan su efecto (fijo o respiración; arcoíris y apagado no se tocan). El botón Home (solo admite luz fija) cambia en el mismo cambio de color de las tiras, no en cada vuelta.
+- Página Luces: interruptor «Sincronizar con la batería» con vista previa del gradiente y el nivel actual; encendida, los editores manuales quedan en pausa. Preferencia `led_battery_sync` en `Prefs`.
+- Versión 1.4.22 (`versionCode` 50). Commit del código: `cb504d5`.
+- Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL.

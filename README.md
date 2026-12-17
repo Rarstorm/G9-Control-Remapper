@@ -137,7 +137,7 @@ Controller configuration, using the official app as reference and with no accoun
   [Obtainium](https://github.com/ImranR98/Obtainium) (it follows GitHub releases). You can also build
   it yourself (see "Build from source").
 - Every testing round, with its measurements, is in [`PROGRESS.md`](PROGRESS.md) (in Spanish).
-- Pending: sync the LED lights of the controller with the device battery; finish the safety-mode watchdog.
+- Pending: finish the safety-mode watchdog.
 
 ## Install
 

@@ -8,21 +8,21 @@
 - Clon de referencia, solo lectura: `C:\Users\Roberto\Proyectos\G9 Control Remapper\G9Control-upstream`.
 - Firma y respaldos: `C:\Users\Roberto\OneDrive\Documentos\G9Control-firma\` (keystore, `keystore.properties`, credenciales). No mover ni imprimir.
 - Wiki personal: `C:\Users\Roberto\OneDrive\Documentos\LLM Wiki\wiki\personal\default\`. `00-estado-default.md` es el mapa vivo.
-- GitHub: https://github.com/Rarstorm/G9-Control-Remapper — rama `g9-remap-v2` al día (`2bf56a0`).
+- GitHub: https://github.com/Rarstorm/G9-Control-Remapper — rama `g9-remap-v2` al día (`cb504d5`).
 
 ## Estado del código
 
-- Versión 1.4.21 (`versionCode` 49). Rama `g9-remap-v2`, árbol limpio.
+- Versión 1.4.22 (`versionCode` 50). Rama `g9-remap-v2`, árbol limpio.
+- 16-12-2026: luces LED del control sincronizadas con la batería del dispositivo (`BatteryLedSync.kt`): gradiente de 5 colores de verde brillante (100 %) a púrpura (0 %); interruptor «Sincronizar con la batería» en la página Luces; las tiras conservan su efecto (fijo/respiración) y el botón Home (solo admite fijo) cambia solo cuando el color cambia de verdad (cuida su memoria).
 - El 16-12-2026 se commiteó y subió el trabajo del 29-11 (`742560d`): barra de modo de seguridad con «Reconectar», log de depuración persistente, punto del modo Android en amarillo y texto aclaratorio de ajustes restringidos.
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL. JDK 17 en `C:\Users\Roberto\AppData\Local\Android\jdk-17`.
 
 ## Pendientes (orden sugerido)
 
-1. **Sincronizar las luces LED del control con la batería del dispositivo** (pedido de Roberto, 16-12-2026).
-2. Watchdog del modo de seguridad: `lastConnectTime` y `loopCount` en `G9Usb.kt` sin usar; `isSafetyMode` nunca pasa a `true`, así que la barra roja nunca aparece.
-3. `Setup.kt`: el texto de la bienvenida en inglés sigue con la versión vieja.
-4. El log de depuración (`g9_debug.log`) escribe siempre y sin límite.
-5. MR a fdroiddata !59575 (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59575), esperando al equipo de F-Droid.
+1. Watchdog del modo de seguridad: `lastConnectTime` y `loopCount` en `G9Usb.kt` sin usar; `isSafetyMode` nunca pasa a `true`, así que la barra roja nunca aparece.
+2. `Setup.kt`: el texto de la bienvenida en inglés sigue con la versión vieja.
+3. El log de depuración (`g9_debug.log`) escribe siempre y sin límite.
+4. MR a fdroiddata !59575 (https://gitlab.com/fdroid/fdroiddata/-/merge_requests/59575), esperando al equipo de F-Droid.
 
 ## Reglas de Roberto
 
