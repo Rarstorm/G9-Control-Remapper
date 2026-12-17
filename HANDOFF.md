@@ -8,12 +8,12 @@
 - Clon de referencia, solo lectura: `C:\Users\Roberto\Proyectos\G9 Control Remapper\G9Control-upstream`.
 - Firma y respaldos: `C:\Users\Roberto\OneDrive\Documentos\G9Control-firma\` (keystore, `keystore.properties`, credenciales). No mover ni imprimir.
 - Wiki personal: `C:\Users\Roberto\OneDrive\Documentos\LLM Wiki\wiki\personal\default\`. `00-estado-default.md` es el mapa vivo.
-- GitHub: https://github.com/Rarstorm/G9-Control-Remapper — rama `g9-remap-v2` al día (`706a684`).
+- GitHub: https://github.com/Rarstorm/G9-Control-Remapper — rama `g9-remap-v2` al día (`5ad4caf`).
 
 ## Estado del código
 
-- Versión 1.4.23 (`versionCode` 51). Rama `g9-remap-v2`, árbol limpio.
-- 16-12-2026: luces LED del control sincronizadas con la batería del dispositivo (`BatteryLedSync.kt`): gradiente de 5 colores de verde brillante (100 %) a púrpura (0 %); interruptor «Sincronizar con la batería» en la página Luces; las tiras conservan su efecto (fijo/respiración) y el botón Home (solo admite fijo) cambia solo cuando el color cambia de verdad (cuida su memoria); con la sincronización activa, el brillo de tiras y Home sigue ajustable 0–100 %.
+- Versión 1.4.24 (`versionCode` 52). Rama `g9-remap-v2`, árbol limpio.
+- 16-12-2026: luces LED del control sincronizadas con la batería del dispositivo (`BatteryLedSync.kt`): gradiente de 5 colores de verde brillante (100 %) a púrpura (0 %); interruptor «Sincronizar con la batería» en la página Luces; las tiras conservan su efecto (fijo/respiración) y el botón Home (solo admite fijo) cambia solo cuando el color cambia de verdad (cuida su memoria); con la sincronización activa, el brillo (lum 0–100 %) de tiras y Home sigue ajustable; el byte de brillo del protocolo no se aplica en luz fija ni lo envía Home.
 - El 16-12-2026 se commiteó y subió el trabajo del 29-11 (`742560d`): barra de modo de seguridad con «Reconectar», log de depuración persistente, punto del modo Android en amarillo y texto aclaratorio de ajustes restringidos.
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL. JDK 17 en `C:\Users\Roberto\AppData\Local\Android\jdk-17`.
 

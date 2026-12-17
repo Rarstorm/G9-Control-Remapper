@@ -893,3 +893,10 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 - Nuevo `BatteryBrightnessEditor` en PageLights: slider de brillo (byte 0–255, mostrado en %) para el objetivo elegido (tira izquierda/derecha/ambas o Home); el color no se toca.
 - Versión 1.4.23 (`versionCode` 51). Commit: `706a684`. Instalado en la Legion YT por adb WiFi (192.168.68.109:5555).
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL.
+
+## 16-12-2026 — el brillo de la sincronización usa lum (1.4.24)
+
+- Bug reportado por Roberto: con la sincronización activa, mover el slider de brillo (tiras y Home) no cambiaba la intensidad. Causa: el byte de brillo del protocolo no se aplica en luz fija («en fijo no guarda velocidad ni brillo, comprobado releyendo») y el paquete de Home ni siquiera lo envía (`Gcm.setHome`). Además la sincronización sobrescribía lum con el gradiente.
+- Fix: `syncBatteryLights` tintea solo tono y saturación (lum queda del usuario); `BatteryBrightnessEditor` ajusta lum 0–100 % (que sí se aplica y se guarda en el control), tanto en tiras como en Home.
+- Versión 1.4.24 (`versionCode` 52). Commit: `5ad4caf`. Instalado en la Legion YT por adb WiFi y relanzada.
+- Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL.
