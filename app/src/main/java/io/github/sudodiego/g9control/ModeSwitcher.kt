@@ -41,6 +41,10 @@ object Prefs {
     fun openOnConnect(ctx: Context) = sp(ctx).getBoolean("open_on_connect", false)
     fun setOpenOnConnect(ctx: Context, v: Boolean) = sp(ctx).edit().putBoolean("open_on_connect", v).apply()
 
+    /** Las luces LED del control siguen el nivel de batería (gradiente verde→púrpura). */
+    fun ledBatterySync(ctx: Context) = sp(ctx).getBoolean("led_battery_sync", false)
+    fun setLedBatterySync(ctx: Context, v: Boolean) = sp(ctx).edit().putBoolean("led_battery_sync", v).apply()
+
     /** Ya se preguntó (una sola vez) si quiere que la app se abra sola al conectar el control. */
     fun openAsked(ctx: Context) = sp(ctx).getBoolean("open_on_connect_asked", false)
     fun setOpenAsked(ctx: Context, v: Boolean) = sp(ctx).edit().putBoolean("open_on_connect_asked", v).apply()

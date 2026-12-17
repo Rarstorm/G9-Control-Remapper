@@ -77,6 +77,7 @@ class MainActivity : ComponentActivity() {
         state.autoRules = AutoRules.rules(this)
         state.autoRemindReturn = AutoRules.remindReturn(this)
         state.openOnConnect = Prefs.openOnConnect(this)
+        state.batterySync = Prefs.ledBatterySync(this)
         state.drawPos = Prefs.drawPos(this)
         state.profiles = Profiles.load(this)
         SkinState.skin = Prefs.skin(this)
@@ -107,6 +108,7 @@ class MainActivity : ComponentActivity() {
         handleIntent(intent)
         startTriggerPreview()
         startAutoSave()
+        startBatterySync()
         // Cualquier escritura de verdad (luces, traseros, gestos, macros, perfiles…) enciende el aviso de la barra.
         G9Usb.onWrite = { state.saved() }
     }
@@ -159,6 +161,37 @@ class MainActivity : ComponentActivity() {
         watch(500, { s.vibration }, { s.connected && (s.vibrationDirty || s.appliedVibration == null) }, "vibración",
             why = { "(conectado=${s.connected}, sucio=${s.vibrationDirty}, base=${s.appliedVibration != null})" },
             onChange = { s.queued(0L, 0L) }) { saveVibration() }
+    }
+
+    /**
+     * Batería → luces: cada 5 s mira el nivel de batería y, si el color del gradiente cambió,
+     * lo aplica a las tiras y al botón Home. La escritura la hace el guardado automático de
+     * luces (startAutoSave), que junta los cambios en una sola escritura.
+     */
+    private fun startBatterySync() = lifecycleScope.launch {
+        while (true) {
+            delay(5000)
+            syncBatteryLights()
+        }
+    }
+
+    /**
+     * Aplica el color del nivel de batería. Las tiras conservan su efecto (fijo o respiración);
+     * en arcoíris o apagado no se tocan (el arcoíris no guarda color y el apagado es decisión
+     * del usuario). El botón Home solo admite luz fija: cambia cuando el color cambia de
+     * verdad, no en cada vuelta, para cuidar la memoria del control.
+     */
+    fun syncBatteryLights() {
+        val s = state
+        if (!s.batterySync) return
+        val lvl = BatteryLedSync.level(this)
+        s.batteryLevel = lvl
+        if (lvl < 0 || !s.connected || !s.lightsKnown) return
+        val c = BatteryLedSync.colorFor(lvl)
+        fun tinted(l: Light) = l.copy(hue = c.hue, sat = c.sat, lum = c.lum)
+        if (s.left.effect == 1 || s.left.effect == 2) s.left = tinted(s.left).copy(id = 1)
+        if (s.right.effect == 1 || s.right.effect == 2) s.right = tinted(s.right).copy(id = 2)
+        if (!s.homeOff && s.home.effect == 1) s.home = tinted(s.home).copy(id = 0)
     }
 
     /**
@@ -1171,6 +1204,10 @@ class AppState {
     var right by mutableStateOf(Light(2))
     var home by mutableStateOf(Light(0, hue = 0, sat = 0, lum = 100))
     var homeOff by mutableStateOf(false)
+    /** Las luces LED siguen el nivel de batería (gradiente verde→púrpura); se ve en Luces. */
+    var batterySync by mutableStateOf(false)
+    /** Nivel de batería actual en % (-1 si se desconoce); lo refresca la sincronización. */
+    var batteryLevel by mutableIntStateOf(-1)
     var appliedLeft by mutableStateOf<Light?>(null)
     var appliedRight by mutableStateOf<Light?>(null)
     var appliedHome by mutableStateOf<Light?>(null)

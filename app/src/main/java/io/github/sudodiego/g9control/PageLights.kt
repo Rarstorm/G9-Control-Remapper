@@ -75,12 +75,64 @@ fun LightsPage(s: AppState, a: MainActivity) {
                     })
                 }
             }
+            // Batería → luces: interruptor y vista previa del gradiente verde→púrpura.
+            BatterySyncPanel(s, a)
         },
         side = {
             if (!s.lightsKnown && !s.lightsTouched) NotReadHint(a)
-            if (s.lightTarget == LightTarget.HOME) HomeEditor(s) else RingEditor(s)
+            if (s.batterySync) Panel(tr("Edición en pausa", "Editing paused")) {
+                Hint(tr("Las luces siguen el nivel de batería. Apaga «Sincronizar con la batería» para editarlas a mano.",
+                    "The lights follow the battery level. Turn off \"Sync with battery\" to edit them manually."))
+            } else if (s.lightTarget == LightTarget.HOME) HomeEditor(s) else RingEditor(s)
         }
     )
+}
+
+/**
+ * Interruptor «Sincronizar con la batería»: las tiras y el botón Home muestran el nivel de
+ * batería con un gradiente de cinco colores, de verde brillante (llena) a púrpura (vacía).
+ */
+@Composable
+private fun BatterySyncPanel(s: AppState, a: MainActivity) {
+    Panel(
+        title = tr("Sincronizar con la batería", "Sync with battery"),
+        subtitle = tr("Las tiras y el botón Home siguen el nivel de batería: verde brillante (llena) a púrpura (vacía).",
+            "The strips and the Home button follow the battery level: bright green (full) to purple (empty)."),
+        trailing = {
+            Switch(s.batterySync, { on ->
+                s.batterySync = on
+                Prefs.setLedBatterySync(a, on)
+                if (on) a.syncBatteryLights()
+            })
+        }
+    ) {
+        if (s.batterySync) {
+            Box(
+                Modifier.fillMaxWidth().height(16.dp).clip(CircleShape)
+                    .background(Brush.horizontalGradient(BatteryLedSync.stops().map { lightColor(it) }))
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(tr("Llena", "Full"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.weight(1f))
+                Text(tr("Vacía", "Empty"), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(16.dp).clip(CircleShape)
+                        .background(lightColor(BatteryLedSync.colorFor(s.batteryLevel.coerceAtLeast(0))))
+                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                )
+                Spacer(Modifier.width(10.dp))
+                Text(
+                    if (s.batteryLevel >= 0) tr("Batería ${s.batteryLevel} %", "Battery ${s.batteryLevel} %")
+                    else tr("Leyendo la batería…", "Reading the battery…"),
+                    fontSize = 14.sp
+                )
+            }
+            Hint(tr("El botón Home solo admite luz fija: cambia cuando el color de las tiras cambia de verdad, no en cada vuelta (cuida su memoria). Las tiras conservan su efecto: fijo o respiración.",
+                "The Home button only supports a static light: it changes when the strips' color really changes, not every cycle (protects its memory). The strips keep their effect: static or breathing."))
+        }
+    }
 }
 
 /**
@@ -174,4 +226,3 @@ private fun ColorEditor(l: Light, onChange: (Light) -> Unit) {
         lightColor(l)
     ) { onChange(l.copy(lum = (it * 100).roundToInt())) }
 }
-
