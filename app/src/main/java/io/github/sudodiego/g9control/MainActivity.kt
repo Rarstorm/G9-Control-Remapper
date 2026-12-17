@@ -176,7 +176,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Aplica el color del nivel de batería. Las tiras conservan su efecto (fijo o respiración);
+     * Aplica el color del nivel de batería (tono y saturación); la intensidad (lum) la pone el
+     * usuario con el slider de brillo. Las tiras conservan su efecto (fijo o respiración);
      * en arcoíris o apagado no se tocan (el arcoíris no guarda color y el apagado es decisión
      * del usuario). El botón Home solo admite luz fija: cambia cuando el color cambia de
      * verdad, no en cada vuelta, para cuidar la memoria del control.
@@ -188,7 +189,9 @@ class MainActivity : ComponentActivity() {
         s.batteryLevel = lvl
         if (lvl < 0 || !s.connected || !s.lightsKnown) return
         val c = BatteryLedSync.colorFor(lvl)
-        fun tinted(l: Light) = l.copy(hue = c.hue, sat = c.sat, lum = c.lum)
+        // La batería solo pone tono y saturación; la intensidad (lum) es del usuario: el byte de
+        // brillo no se aplica en luz fija (comprobado en el control), y lum sí se aplica y se guarda.
+        fun tinted(l: Light) = l.copy(hue = c.hue, sat = c.sat)
         if (s.left.effect == 1 || s.left.effect == 2) s.left = tinted(s.left).copy(id = 1)
         if (s.right.effect == 1 || s.right.effect == 2) s.right = tinted(s.right).copy(id = 2)
         if (!s.homeOff && s.home.effect == 1) s.home = tinted(s.home).copy(id = 0)

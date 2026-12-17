@@ -134,8 +134,10 @@ private fun BatterySyncPanel(s: AppState, a: MainActivity) {
 }
 
 /**
- * Con la sincronización encendida, el color y el efecto los pone la batería, pero el brillo sigue
- * ajustable de 0 a 100 % (igual que en los demás modos), tanto en las tiras como en el botón Home.
+ * Con la sincronización encendida, el tono y la saturación los pone la batería, pero el brillo
+ * (intensidad, lum 0–100 %) sigue ajustable, tanto en las tiras como en el botón Home. El byte de
+ * brillo del protocolo no se aplica en luz fija (ni en Home, que ni siquiera lo envía), así que
+ * aquí se ajusta lum, que sí se aplica y se guarda en el control.
  */
 @Composable
 private fun BatteryBrightnessEditor(s: AppState) {
@@ -154,9 +156,9 @@ private fun BatteryBrightnessEditor(s: AppState) {
         }
     }
     Panel {
-        SliderRow(tr("Brillo", "Brightness"), l.brightness, 0..255, "${(l.brightness * 100 / 255)}% · ${l.brightness}") { v -> edit { it.copy(brightness = v) } }
-        Hint(tr("El color y el efecto los sigue la batería; aquí solo se ajusta el brillo.",
-            "Battery controls the color and effect; only brightness is adjusted here."))
+        SliderRow(tr("Brillo", "Brightness"), l.lum, 0..100, "${l.lum} %") { v -> edit { it.copy(lum = v) } }
+        Hint(tr("El color y el efecto los sigue la batería; aquí solo se ajusta el brillo (intensidad).",
+            "Battery controls the color and effect; only brightness (intensity) is adjusted here."))
     }
 }
 
