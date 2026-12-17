@@ -886,3 +886,10 @@ instalador** del README, a la sección de permisos y a las **fichas de tienda** 
 - Página Luces: interruptor «Sincronizar con la batería» con vista previa del gradiente y el nivel actual; encendida, los editores manuales quedan en pausa. Preferencia `led_battery_sync` en `Prefs`.
 - Versión 1.4.22 (`versionCode` 50). Commit del código: `cb504d5`.
 - Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL.
+
+## 16-12-2026 — brillo ajustable con la sincronización activa (1.4.23)
+
+- Pedido de Roberto: con «Sincronizar con la batería» encendida, el color y el efecto los pone la batería, pero el brillo de las tiras y del botón Home sigue ajustable de 0 a 100 % (antes la edición quedaba en pausa).
+- Nuevo `BatteryBrightnessEditor` en PageLights: slider de brillo (byte 0–255, mostrado en %) para el objetivo elegido (tira izquierda/derecha/ambas o Home); el color no se toca.
+- Versión 1.4.23 (`versionCode` 51). Commit: `706a684`. Instalado en la Legion YT por adb WiFi (192.168.68.109:5555).
+- Compila: `gradlew compileDebugKotlin --offline` → BUILD SUCCESSFUL.
